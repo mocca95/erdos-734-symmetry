@@ -1,0 +1,13 @@
+Binary supports q=2, first row minimum: 3
+Binary supports q=4, first row minimum: 8
+Binary supports q=8, first row minimum: 0
+n  labelled  classes  min M  total block orbits
+3 1 1 3 1
+4 5 2 3 3
+5 31 4 4 8
+6 352 9 4 23
+7 8389 23 6 79
+Grid n=15, translations=5, block orbits=8
+Grid n=28, translations=7, block orbits=11
+Grid n=66, translations=11, block orbits=17
+Both negative controls rejected. All exact checks passed.

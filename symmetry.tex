@@ -1,0 +1,380 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=29mm,top=27mm,bottom=29mm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,microtype,xcolor,fancyhdr}
+\definecolor{ink}{HTML}{174862}
+\usepackage[colorlinks,allcolors=ink,pdfauthor={Tony Montero Canete},
+pdftitle={A square-root bound on automorphisms in Erdos problem 734}]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newcommand{\B}{\mathcal B}
+\newcommand{\Lrg}{\mathcal L}
+\newcommand{\Orb}{\mathcal O}
+\newcommand{\E}{\mathbb E}
+\newcommand{\dist}{\operatorname{dist}}
+\newcommand{\Aut}{\operatorname{Aut}}
+\newcommand{\ord}{\operatorname{ord}}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\eps}{\varepsilon}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\color{ink}Erd\H os problem 734}
+\fancyhead[R]{\small\color{ink}Automorphisms of pairwise balanced designs}
+\fancyfoot[C]{\thepage}\setlength{\headheight}{15pt}
+\raggedbottom
+\begin{document}
+\thispagestyle{plain}
+\begin{center}
+{\small\color{ink}\sffamily RESEARCH NOTE \quad / \quad 23 DECEMBER 2026}\\[10pt]
+{\LARGE\bfseries A square-root bound on automorphisms\\[3pt]
+in Erd\H os problem 734}\\[9pt]
+{\large Tony Montero Canete}
+\end{center}
+\begin{abstract}
+Suppose every pair of $n$ points belongs to exactly one proper block and
+at most $C\sqrt n$ blocks have any given size. We prove that the full
+automorphism group has order $O_C(\sqrt n)$ for every fixed $C$.
+Koch obtained $n^{1/2+o(1)}$ in general and the square-root bound
+for $C<\sqrt{14}$. We show that a larger group would force a positive
+density of possible orders for block stabilizers. A composition factor
+would then have both many divisors in a short range and a positive
+proportion of elements of very small order. The proof uses the classification
+of finite simple groups. The existence question remains open.
+\end{abstract}
+
+\section{The question and the result}
+A proper pairwise balanced design $\mathcal D=(X,\B)$ has $n=|X|$,
+$2\le |B|<n$ for $B\in\B$, and covers every unordered pair exactly once.
+Write $m_k$ for the number of blocks of size $k$, and $M=\max_k m_k$.
+Erd\H os asks whether an absolute $C$ suffices for $M\le C\sqrt n$ on
+every sufficiently large order $n$ \cite{bloom,gy}. The group $\Aut(\mathcal D)$
+consists of the permutations of $X$ preserving the family of blocks.
+
+\begin{theorem}\label{main}
+For every $C>0$ there is $D(C)$ such that $M\le C\sqrt n$ implies
+$|\Aut(\mathcal D)|\le D(C)\sqrt n$.
+\end{theorem}
+
+In particular the full group must have $\Omega_C(\sqrt n)$ point orbits.
+This excludes constructions whose group order exceeds $\sqrt n$ by any
+factor tending to infinity. A construction using only translations in
+one coordinate of a square array is still possible as far as the theorem goes.
+
+We start from the symmetry argument of Koch \cite[Supplement, \S8]{koch}.
+The new step is to estimate an \emph{average distance to the integers}
+for incidence counts over block orbits. This turns the subpolynomial
+divisor loss into a question about a dense set of integers. Section~\ref{groups}
+treats that question by passing to a simple section of the group.
+
+\section{Incidence estimates}
+Put $q=\sqrt n$ (real), $G=\Aut(\mathcal D)$, $g=|G|$ and $h=g/q$.
+All implicit constants in the design estimates may depend on $C$.
+We argue along a sequence with $h\to\infty$ and hence $q\to\infty$.
+Write $k_B=|B|$, $b=|\B|$, $d_x=|\{B:x\in B\}|$, $I=\sum_x d_x$.
+
+\subsection{Preliminaries from Koch}
+We give the preliminary estimates with proofs for clarity.
+By $\sum_B k_B(k_B-1)=n(n-1)$ and the multiplicity cap below $q$,
+$b=O(q^2)$. Cauchy--Schwarz gives $I^2\le b(n(n-1)+I)$, so $I=O(q^3)$.
+A block of size $k=n-u\ge n/2$ forces at least $ku-u(u-1)$
+two-point blocks. Indeed every other block meeting it has just one
+point there, and if it has $a\ge2$ points outside then its $a$ crossing
+pairs cost $a(a-1)\ge a$ ordered outside pairs. The lower bound is
+at least $n/2$ by concavity on $1\le u\le n/2$. This contradicts the cap.
+Each outside point lies on at least $k$ blocks, so $k(n-k)\le I$
+and $\max k_B=O(q)$.
+
+For $S\subseteq X$, $s=|S|$, we will use
+\begin{equation}\label{trace}
+ Q(S)=\sum_B (|B\cap S|-s k_B/n)^2
+ =\sum_x(d_x-1)(1_S(x)-s/n)^2=O(qs+q^2).
+\end{equation}
+Indeed, for the point-by-block matrix $V$, we have
+$VV^\top=J+\operatorname{diag}(d_x-1)$ with $J$ all ones.
+All $d_x\ge2$. Set $d_*=1+n/\sum_x(d_x-1)^{-1}\le I/n$
+and $v_x=(d_x-d_*)/(d_x-1)$. Then $\sum_x v_x=0$ and
+\[
+ \sum_x\frac{(d_x-d_*)^2}{d_x-1}=\|V^\top v\|^2
+ =\sum_x v_x d_x\le\sqrt b\,\|V^\top v\|.
+\]
+Thus $\sum_{d_x>2d_*}d_x\le4b$, proving \eqref{trace}.
+
+Fix a small constant $\lambda>0$ and call the blocks in
+$\Lrg=\{B:k_B\ge\lambda q\}$ large. They carry $\Omega(q^4)$ ordered pairs
+since the others carry at most $C\lambda^3 q^4$.
+Consequently $|\Lrg|\asymp q^2$, $\sum_{B\in\Lrg} k_B\asymp q^3$,
+and each point lies in $D_x=O(q)$ large blocks by pair counting.
+For some $c>0$ only $O(q)$ points have $D_x<cq$. Indeed, take these
+points for $S$. For $c$ small the sum of $s k_B/n-|B\cap S|$ over
+$\Lrg$ is $\gg sq$, whence $s^2\ll Q(S)$ by Cauchy--Schwarz. Apply
+\eqref{trace}.
+
+Every nonidentity $\sigma\in G$ fixes $O(q)$ points. For a moved point
+$x$ at most one block through it contains two or more fixed points,
+since it must also contain $\sigma x$. Thus the number of fixed points
+is at most $d_x+\max k_B$. If at least $n/2$ points move, average over
+them. Otherwise $d_x\ge n/2-O(q)$ for every moved point, giving only
+$O(q)$ moved points by the bound on $I$. Through any one of these,
+all but $O(q)$ fixed points must then be joined by two-point blocks,
+contradicting $M\le Cq$. Also $\sigma$ preserves setwise only $O(q)$
+large blocks. Those with at least half their points moved have disjoint
+moved parts, and each other such block consumes $\Omega(q^2)$ fixed pairs.
+
+\begin{lemma}[Koch]\label{weak}
+Along our sequence $h=q^{o(1)}$.
+\end{lemma}
+\begin{proof}
+For a point orbit $S$ of size $s\gg q$ with sufficiently large implied
+constant, \eqref{trace} gives $\gg q^2$ large blocks with
+$|j-sk_B/n|\le A\sqrt{s/q}$ for $j=|S\cap B|$ and a fixed large $A$.
+Then $1\le j=O(s/q)$. With $m=|G B|\le Cq$, counting incidences gives
+$mj=sr$, where $r$ is the number of blocks in $G B$ through any one
+point of $S$. Thus $1\le r=O(1)$ and $j\mid sr$.
+The elementary divisor bound gives $q^{o(1)}$ choices of $j$, each
+allowing $O(q\sqrt{q/s})$ sizes of multiplicity $O(q)$. Hence the
+largest point orbit has size $s_*\le q^{1+o(1)}$.
+
+Let $R_{xk}$ count the size-$k$ blocks through $x$, and $t_x$ the
+number of distinct large sizes there. Intersection in at most one
+point gives $\sum_x R_{xk}^2\le k m_k+m_k(m_k-1)$.
+Summing gives $O(q^3)$, so $\sum_x t_x\gg q^3$ by Cauchy--Schwarz.
+Orbits of triples $(x,B,B')$ with $x\in B\cap B'$ and both blocks large
+distinguish the point orbit and the ordered sizes. There are at least
+$\sum_x t_x^2/s_*\gg q^4/s_*$ orbits.
+The identity fixes $O(q^4)$ triples and any other element fixes $O(q^2)$,
+by the fixed-block bound and uniqueness of intersection for distinct
+blocks (for $B=B'$ use $k_B=O(q)$). Burnside's lemma gives
+$q^4/s_*\ll q^4/g+q^2$, as required.
+\end{proof}
+
+\subsection{Point stabilizers and rounding}
+
+For each orbit $\Orb\subseteq\Lrg$ put $m=|\Orb|$, $k=k_B$ for
+$B\in\Orb$, $r_{x\Orb}=|\{B\in\Orb:x\in B\}|$, and $\mu_\Orb=mk/n$.
+Write $e_x=|G_x|$. The next two estimates use integrality at
+different scales.
+
+\begin{lemma}\label{weighted}
+We have $\sum_x\min(e_x,h)=O(q^2)$.
+\end{lemma}
+\begin{proof}
+For a large incident pair $(x,B)$ with $G_x\cap G_B=1$, the orbit of
+$B$ under $G_x$ has $e_x$ members, all through $x$. Its contribution
+to the sum of $\min(e_x,h)$ over flags is thus bounded, flag by flag,
+by $r_{x\Orb}$. Summing this bound gives
+$\sum_{x,\Orb}r_{x\Orb}^2\le\sum_{x,k}R_{xk}^2=O(q^3)$.
+
+For each nonidentity element there are $O(q)$ fixed points and $O(q)$
+invariant large blocks. Between those two sets there are $O(q^{3/2})$
+incidences, since the sum over blocks of the number of fixed pairs in
+each is $O(q^2)$, followed by Cauchy--Schwarz. The contribution from
+all flags with nontrivial stabilizer is at most
+$O(h g q^{3/2})=O(q^3)$ by Lemma~\ref{weak}. Hence
+$\sum_x D_x\min(e_x,h)=O(q^3)$. Use $D_x\ge cq$ off $O(q)$ points
+and $qh=O(q^2)$.
+\end{proof}
+
+\begin{lemma}\label{integer}
+The large block orbits satisfy
+\[
+  \sum_\Orb \dist(\mu_\Orb,\Z)=O(q/h).
+\]
+\end{lemma}
+\begin{proof}
+Let $Y=\{x:e_x>h\}$. By Lemma~\ref{weighted},
+$|Y|=O(q^2/h)$. The number of point orbits in $X\setminus Y$ is
+$\sum_{x\notin Y}e_x/g=O(q/h)$ and each has size $s\ge q$.
+On such an orbit $S$ use $s r_{x\Orb}=m|B\cap S|$ for $B\in\Orb$.
+Then
+\[
+ \sum_\Orb\sum_{x\in S}(r_{x\Orb}-\mu_\Orb)^2
+ =\sum_\Orb\frac{m}{s}\sum_{B\in\Orb}(|B\cap S|-s k/n)^2
+ \le (Cq/s)Q(S)=O(q^2).
+\]
+Over $X\setminus Y$ the cost is $O(q^3/h)$.
+For each $\Orb$ let $a$ be a nearest integer to $\mu_\Orb$.
+If $r$ is integral then $|r-a|\le4(r-\mu_\Orb)^2$,
+since for $r\ne a$ the deviation is at least $|r-a|/2$.
+Using the full mean $n\mu_\Orb=\sum_x r_{x\Orb}$ gives
+\[
+ n|\mu_\Orb-a|\le
+ 4\sum_{x\notin Y}(r_{x\Orb}-\mu_\Orb)^2+\sum_{x\in Y}(r_{x\Orb}+a).
+\]
+Here $a\ge0$, $a\le2\mu_\Orb$, and $\sum_\Orb\mu_\Orb=O(q)$.
+Summation costs only $O(|Y|q)$ on $Y$, proving the lemma.
+\end{proof}
+
+\begin{proposition}\label{dense}
+There are $\gg q^2$ large blocks in a set $\mathcal A$ such that
+$d(B)=|G_B|\asymp h$ and each value of $d(B)$ occurs on $O(q^2/h)$
+members of $\mathcal A$.
+\end{proposition}
+\begin{proof}
+Counting invariant large blocks gives
+$\sum_{B\in\Lrg}(d(B)-1)=O(gq)$. Discard the blocks with $d(B)>Lh$
+for a sufficiently large constant $L$. On the rest,
+$h/C\le d(B)\le Lh$, $m\ge q/L$, and $\lambda/L\le\mu_\Orb=O(1)$.
+By Lemma~\ref{integer} at most $O(q^2/A)$ blocks have
+$\dist(\mu_\Orb,\Z)>A/h$, since $m\le Cq$. Discard them for a large
+fixed $A$. For each remaining $d$, $m=g/d$ is fixed.
+There are boundedly many possible nearest integers $a$ and
+$|k-a n/m|\le A n/(mh)=O(q/h)$. The multiplicity cap gives
+$O(q^2/h)$ blocks per $d$, as claimed.
+\end{proof}
+
+\section{The group obstruction}\label{groups}
+
+We record the standard group-theoretic ingredients in some detail.
+In the following lemma the group order and the order of an individual
+element are distinguished by $|S|$ and $\ord(z)$.
+
+\begin{lemma}\label{simple}
+For fixed $A>0$ the proportion of elements $z$ of a finite simple
+group $S$ satisfying $\ord(z)\le(\log |S|)^A$ tends to zero as
+$|S|\to\infty$.
+\end{lemma}
+\begin{proof}
+Use the classification of finite simple groups \cite{wilson}. The cyclic case is
+immediate. In $S_l$ the Erd\H os--Tur\'an theorem \cite{et} gives
+$\log\ord(z)\sim(\log l)^2/2$ in probability. Passing to $A_l$
+costs at most a factor two in the exceptional probability.
+
+For groups of Lie type we use the torus averaging theorem
+of Niemeyer and Praeger \cite[Theorem 1.3]{np}. In a connected reductive
+group with finite fixed-point group $H$ under a Frobenius map $F$, the
+proportion of elements whose semisimple part has order at most $U$
+equals the average proportion of elements of order at most $U$ in the
+corresponding finite maximal tori. The weights are the proportions of
+the corresponding $F$-classes in the Weyl group. Indeed the condition
+is conjugacy invariant and depends only on the semisimple part. This
+bounds the proportion of elements of order at most $U$ from above.
+
+In bounded absolute rank $r$ use the simply connected cover, with
+bounded centre. Write $Q$ for the level of $F$, allowing a square root
+in the Suzuki and Ree cases. The finite tori have size $\gg_r Q^r$
+and $\log |S|=O_r(\log Q)$ \cite[Lemma 4.6]{abg}.
+There are at most $i^r$ solutions of $t^i=1$ in a torus, by embedding
+it in the algebraic torus over the algebraic closure. The sum for
+$i\le U=O_r((\log|S|)^A)$ is $o(Q^r)$. This allows the bounded
+factor in lifting orders through the centre.
+
+For unbounded rank use the classical matrix groups
+$\mathrm{SL}_l(Q)$, $\mathrm{SU}_l(Q)$, $\mathrm{Sp}_{2l}(Q)$,
+$\mathrm{SO}_{2l+1}(Q)$ and $\mathrm{SO}_{2l}^{\pm}(Q)$.
+Use symplectic groups for odd orthogonal groups in even characteristic,
+and in even dimension use the connected algebraic special orthogonal
+group. The simple group is a quotient of a subgroup of index at most
+two by a centre of order at most $2(l+1)$. It suffices to take
+$U=2(l+1)(\log |S|)^A$ in the ambient group. Here
+$\log|S|=O(l^2\log Q)$.
+
+Recall the torus descriptions in \cite[\S\S3--6]{bgpw}.
+The underlying permutation is uniform on $l$ letters. For the signed
+types, imposing the parity of the signs leaves that projection uniform,
+including the twisted even orthogonal coset. In the unitary case one
+uses the permutation parametrization of the twisted classes. A cycle
+of length $j$ contributes a cyclic factor $Q^j\pm1$ in the product
+describing the torus, with a possible determinant constraint of index
+at most $Q+1$ on the product. A uniform permutation has a cycle of
+length at least $\sqrt l$ with probability $1-o(1)$, just by considering
+the cycle of letter 1. On these tori the proportion is at most
+\[
+  (Q+1)\frac{\sum_{i\le U} i}{Q^{\sqrt l}-1}=o(1)
+\]
+uniformly for $Q\ge2$. Indeed $(\log Q)^{2A}=O_A(Q)$, so for $l\ge4$
+the bound is $O_A(l^{4A+2}2^{2-\sqrt l})$. This uses only the cyclic
+coordinate of the long cycle. Restricting to the subgroup costs at most
+a factor two in probability. Lifting a small-order element multiplies
+its order by at most the order of the centre, already allowed in $U$.
+\end{proof}
+
+\begin{lemma}\label{lcm}
+Suppose a positive integer $N$ has at least $\eta H$ distinct divisors in
+$[aH,bH]$ for fixed positive $a,b,\eta$ and $H\to\infty$.
+Then $\log N\gg H^\delta$ for some $\delta>0$ depending only on
+these constants.
+\end{lemma}
+\begin{proof}
+For $u$ uniform on $\{1,\ldots,\lfloor bH\rfloor\}$, the expectation of the
+logarithm of its part supported on primes $p\le H^\delta$ is at most
+$\sum_{p\le H^\delta}\log p/(p-1)=O(1+\delta\log H)$
+by the elementary Chebyshev bound and partial summation.
+By Markov's inequality, for small fixed $\delta>0$, fewer than
+$\eta H/2$ integers in the interval have all prime factors at most
+$H^\delta$. Each larger prime accounts for at most $bH^{1-\delta}$
+multiples. Thus $\gg H^\delta$ distinct primes divide $N$.
+\end{proof}
+
+\subsection{Proof of Theorem~\ref{main}}
+Choose $B$ uniformly from $\mathcal A$ in Proposition~\ref{dense},
+and set $K=G_B$, $d=|K|$. For each subgroup $U\le G$,
+\begin{equation}\label{intersection}
+ \E(|K\cap U|-1)\ll |U|/q=h/[G:U],
+\end{equation}
+since every nonidentity element preserves $O(q)$ large blocks.
+Take a composition series, and let $P\triangleright N$ be the
+consecutive terms at which the index first reaches $h$. Thus
+$t=[G:P]<h\le[G:N]$, and $S=P/N$ is simple.
+
+By \eqref{intersection} and Markov's inequality a fixed positive
+fraction of $\mathcal A$ satisfies both
+$|K\cap P|\ll h/t$ and $|K\cap N|\ll 1$.
+For these blocks $w=[K:K\cap P]\gg t$ divides $t$.
+Indeed, along the series down to $P$, each successive index in the
+intersected chain divides the corresponding index by normality.
+Explicitly, for consecutive terms $U\triangleright V$ the quotient
+$(K\cap U)/(K\cap V)$ embeds in $U/V$.
+Since $w\mid d$, there are only $O(h/t)$ possible values of $d$:
+the integer $t/w$ is bounded, and $d/w=O(h/t)$.
+By Proposition~\ref{dense} there must be $\gg h$ distinct values,
+so $t=O(1)$.
+
+For the same blocks the image of $K\cap P$ in $S$ has order
+$d/(w|K\cap N|)$, with bounded denominator. This gives
+$\gg h$ distinct divisors of $|S|$ comparable to $h$.
+By Lemma~\ref{lcm}, $Lh\le(\log|S|)^A$ for some fixed $A$ and all
+sufficiently large $h$, where $L$ bounds $d/h$.
+Let $W$ be the preimage in $P$ of all elements of $S$ of order at
+most $Lh$. By Lemma~\ref{simple}, $|W|=o(|P|)$. Yet $K\cap P\subseteq W$
+and $|K\cap P|\gg h$ for \emph{every} $B\in\mathcal A$, since $t=O(1)$.
+Counting nonidentity elements in these intersections gives
+\[
+ h\ll \E(|K\cap W|-1)\ll |W|/q=o(h).
+\]
+The same counting as in \eqref{intersection} applies to any set
+containing the identity. This contradiction proves the theorem.
+\hfill$\square$
+
+\section*{Scope and attribution}
+Theorem~\ref{main} gives a necessary condition. It neither constructs
+the requested designs nor proves their nonexistence. No finite search
+enters the proof. OpenAI Codex (GPT-6) developed and wrote the argument
+and checks at the direction of Tony Montero Canete. A separate Codex
+agent was tasked with adversarial review. This note awaits external review.
+
+\begin{thebibliography}{9}
+\bibitem{bloom} T. F. Bloom, \href{https://www.erdosproblems.com/734}{Erd\H os problem 734},
+entry citing P. Erd\H os [Er81, p. 35], accessed 23 December 2026.
+\bibitem{gy} A. Gy\'arf\'as, \emph{Erd\H os Problems on Irregularities
+of Line Sizes and Point Degrees}, Paul Erd\H os and his Mathematics II,
+Bolyai Soc. Math. Stud. 11 (2002), 367--373, \S2, Conjecture 1.
+\bibitem{koch} B. L. Koch, \emph{Block sizes and pair coverage in
+Erd\H os Problem 734}, version 2.0, including supplement, December 2026.
+\href{https://doi.org/10.5281/zenodo.25134586}{doi:10.5281/zenodo.25134586}.
+\bibitem{wilson} R. A. Wilson, \emph{The Finite Simple Groups},
+Graduate Texts in Mathematics 251, Springer, 2009.
+\bibitem{et} P. Erd\H os and P. Tur\'an, \emph{On some problems of
+a statistical group-theory. III}, Acta Math. Acad. Sci. Hungar.
+18 (1967), 309--320.
+\bibitem{np} A. C. Niemeyer and C. E. Praeger, \emph{Estimating
+proportions of elements in finite groups of Lie type},
+J. Algebra 324 (2010), 122--145.
+\href{https://doi.org/10.1016/j.jalgebra.2010.03.018}{doi:10.1016/j.jalgebra.2010.03.018}.
+\bibitem{abg} A. Azad, J. R. Britnell and N. Gill, \emph{Nilpotent
+covers and non-nilpotent subsets of finite groups of Lie type},
+\href{https://arxiv.org/abs/1305.3748}{arXiv:1305.3748}.
+\bibitem{bgpw} L. Babai, S. Guest, C. E. Praeger and R. A. Wilson,
+\emph{Proportions of $r$-regular elements in finite classical groups},
+\href{https://arxiv.org/abs/1205.1327}{arXiv:1205.1327}.
+\end{thebibliography}
+\end{document}
