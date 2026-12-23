@@ -46,3 +46,7 @@ Un segundo agente de Codex (GPT-6) recibió el manuscrito para buscar contraejem
 El argumento necesita que h = |Aut|/√n tienda a infinito. Si h permanece acotado, el redondeo no exige un número creciente de órdenes distintos y se pierde la contradicción. La prueba no da un límite para diseños sin simetrías ni decide la existencia para todo n suficientemente grande. Se remite como resultado parcial.
 
 Siguiente paso matemático concreto. En un arreglo de q columnas con q puntos por columna y traslaciones verticales, buscar familias de palabras parciales con exactamente una copia de cada diferencia para cada par de columnas, permitiendo varios soportes por parámetro fuera del modelo cúbico. Una obstrucción en ese modelo tampoco decidiría por sí sola el caso de grupos triviales.
+
+## Publicación y envío
+
+El [repositorio público](https://github.com/mocca95/erdos-734-symmetry) contiene la [versión sometida a revisión interna y corregida](https://github.com/mocca95/erdos-734-symmetry/tree/ccfe613bf995f5fe2a33f796b9ed96ca2a1749da). Se comprobó la identidad binaria del PDF público y el PDF local. El 23 de diciembre de 2026 se intentó el envío por [el formulario](https://erdosproblemaday.com/submit) en la categoría de resultado parcial. El sitio indicó que había agotado su cupo diario. No se recibió confirmación de admisión ni veredicto. Queda pendiente el envío cuando vuelva a haber cupo.
